@@ -1,0 +1,73 @@
+
+buildscript {
+    ext.kotlin_version = '1.9.0'
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // ✅ Required Gradle Plugin for Android
+        classpath 'com.android.tools.build:gradle:8.0.2'
+
+        // ✅ Required for Kotlin
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+
+        // ✅ Required for Firebase (if using Firebase)
+        classpath 'com.google.gms:google-services:4.3.15'
+    }
+}
+
+
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "kotlin-kapt"
+}
+
+
+
+android {
+    namespace "com.example.kiu_final"
+    compileSdk flutter.compileSdkVersion  // ✅ Keep only one compileSdk version
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17  // ✅ Set to Java 17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"  // ✅ Set Kotlin JVM target to Java 17
+    }
+
+    defaultConfig {
+        applicationId "com.example.kiu_final"
+        minSdk 21  // ✅ Set your minimum SDK version
+        targetSdk flutter.targetSdkVersion  // ✅ Use Flutter's managed SDK
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    // ✅ Correctly placed dependencies
+    implementation 'androidx.core:core-ktx:1.9.0'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.8.0'
+}
+
+flutter {
+    source '../..'
+}
